@@ -17,6 +17,39 @@ const {
   description = 'Captura tus ideas al instante, organízalas por categorías y encuéntralas cuando las necesites. Gratis para siempre.',
   lang = 'es',
 } = Astro.props;
+
+const site = 'https://notadou.app';
+const canonicalURL = new URL(Astro.url.pathname, site).href;
+const altURL = lang === 'es' ? `${site}/en/` : `${site}/`;
+const altLang = lang === 'es' ? 'en' : 'es';
+const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
+const ogImage = `${site}/iconNoBG.webp`;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      url: site,
+      name: 'Notadou',
+      inLanguage: ['es', 'en'],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Notadou',
+      url: site,
+      description,
+      applicationCategory: 'ProductivityApplication',
+      operatingSystem: 'Android, iOS',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+  ],
+});
 ---
 
 <!doctype html>
@@ -26,16 +59,24 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang={lang} href={canonicalURL} />
+    <link rel="alternate" hreflang={altLang} href={altURL} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Notadou" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/iconNoBG.webp" />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/iconNoBG.webp" />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body class="bg-bg min-h-screen">
     <slot />

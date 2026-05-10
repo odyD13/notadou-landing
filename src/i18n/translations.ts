@@ -42,7 +42,7 @@ export const translations = {
         {
           tag: 'Velocidad',
           title: 'Captura en segundos',
-          body: 'Abre la app, toca el botón y escribe. Sin categorías obligatorias, sin formularios. La idea queda guardada antes de que se te olvide.',
+          body: 'Abre la app, toca el botón y escribe. La idea queda guardada antes de que se te olvide.',
         },
         {
           tag: 'Organización',
