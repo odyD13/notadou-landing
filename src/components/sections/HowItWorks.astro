@@ -1,0 +1,61 @@
+---
+import type { T } from '../../i18n/translations';
+
+interface Props {
+  t: T['howItWorks'];
+}
+
+const { t } = Astro.props;
+
+const icons = [
+  `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>`,
+  `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+  `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>`,
+];
+---
+
+<section class="py-24 px-6">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="reveal text-center mb-16">
+      <p class="font-body text-sm font-medium text-coral tracking-widest uppercase mb-5">{t.label}</p>
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-ink leading-[1.1] tracking-[-0.025em]">
+        {t.h2}
+      </h2>
+    </div>
+
+    <div class="relative flex flex-col gap-0">
+      <div class="absolute left-[27px] top-12 bottom-12 w-px bg-border hidden sm:block" aria-hidden="true"></div>
+
+      {t.steps.map((step, i) => (
+        <div class:list={['flex gap-8 pb-12 last:pb-0 reveal', i > 0 ? `reveal-delay-${i}` : '']}>
+
+          <div class="flex-shrink-0 relative z-10">
+            <div class:list={[
+              'w-14 h-14 rounded-2xl flex items-center justify-center border transition-colors',
+              i === 0
+                ? 'bg-coral border-coral text-white shadow-[0_4px_16px_rgba(232,69,60,0.35)]'
+                : 'bg-surface border-border text-muted',
+            ]} set:html={icons[i]} />
+          </div>
+
+          <div class="pt-2 pb-4">
+            <span class="font-body text-xs font-medium text-coral tracking-widest">{step.num}</span>
+            <h3 class="font-display font-bold text-2xl text-ink tracking-tight mt-1 mb-2">{step.title}</h3>
+            <p class="font-body text-base text-muted leading-relaxed max-w-md">{step.body}</p>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => e.target.classList.toggle('is-visible', e.isIntersecting)),
+    { threshold: 0.15 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>

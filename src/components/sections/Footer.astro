@@ -1,0 +1,47 @@
+---
+import type { T } from '../../i18n/translations';
+
+interface Props {
+  t: T['footer'];
+}
+
+const { t } = Astro.props;
+---
+
+<footer class="border-t border-border py-12 px-6">
+  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+
+    <div class="flex items-center gap-2">
+      <img src="/iconNoBG.webp" alt="Notadou" class="w-6 h-6 object-contain opacity-80" />
+      <span class="font-display font-bold text-base text-ink/70 tracking-tight">Notadou</span>
+    </div>
+
+    <nav class="flex items-center gap-6">
+      <a href="#" class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.privacy}</a>
+      <a href="#" class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.terms}</a>
+      <a href="mailto:hola@notadou.app" class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.contact}</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="#" aria-label="Twitter / X" class="w-8 h-8 rounded-full border border-border flex items-center justify-center text-muted hover:text-coral hover:border-coral transition-colors duration-200">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="Instagram" class="w-8 h-8 rounded-full border border-border flex items-center justify-center text-muted hover:text-coral hover:border-coral transition-colors duration-200">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="max-w-5xl mx-auto mt-8 pt-6 border-t border-border/50">
+    <p class="font-body text-xs text-muted/60 text-center">
+      © {new Date().getFullYear()} Notadou. {t.copy}
+    </p>
+  </div>
+</footer>

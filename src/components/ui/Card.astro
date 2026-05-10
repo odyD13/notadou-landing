@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={[
+  'bg-surface rounded-card shadow-card border border-border/60',
+  className,
+]}>
+  <slot />
+</div>

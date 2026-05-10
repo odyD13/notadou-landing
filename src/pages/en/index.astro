@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Problem from '../../components/sections/Problem.astro';
+import Features from '../../components/sections/Features.astro';
+import HowItWorks from '../../components/sections/HowItWorks.astro';
+import CTA from '../../components/sections/CTA.astro';
+import Footer from '../../components/sections/Footer.astro';
+import { translations } from '../../i18n/translations';
+
+const t = translations.en;
+---
+
+<BaseLayout lang="en" title={t.meta.title} description={t.meta.description}>
+  <Hero t={t.hero} lang="en" />
+  <Problem t={t.problem} />
+  <Features t={t.features} />
+  <HowItWorks t={t.howItWorks} />
+  <CTA t={t.cta} />
+  <Footer t={t.footer} />
+</BaseLayout>

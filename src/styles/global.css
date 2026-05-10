@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-bg:      #F0EDE8;
+  --color-surface: #F7F4F0;
+  --color-coral:   #E8453C;
+  --color-ink:     #1A1614;
+  --color-muted:   #7A7370;
+  --color-border:  #E0DBD5;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body:    "IBM Plex Sans", system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-card: 16px;
+  --radius-fab:  24px;
+
+  /* Shadows */
+  --shadow-card:       0 2px 12px 0 rgba(26, 22, 20, 0.07);
+  --shadow-card-hover: 0 6px 24px 0 rgba(26, 22, 20, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
