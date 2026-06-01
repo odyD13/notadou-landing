@@ -3,9 +3,11 @@ import type { T } from '../../i18n/translations';
 
 interface Props {
   t: T['footer'];
+  lang?: 'es' | 'en';
 }
 
-const { t } = Astro.props;
+const { t, lang = 'es' } = Astro.props;
+const basePath = lang === 'en' ? '/en' : '';
 ---
 
 <footer class="border-t border-border py-12 px-6">
@@ -17,9 +19,9 @@ const { t } = Astro.props;
     </div>
 
     <nav class="flex items-center gap-6">
-      <a href="#" class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.privacy}</a>
-      <a href="#" class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.terms}</a>
-      <a href="mailto:hola@notadou.app" class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.contact}</a>
+      <a href={`${basePath}/privacy`} class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.privacy}</a>
+      <a href={`${basePath}/terms`} class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.terms}</a>
+      <a href="mailto:odydev13@gmail.com" class="font-body text-sm text-muted hover:text-coral transition-colors duration-200">{t.contact}</a>
     </nav>
 
     <div class="flex items-center gap-4">
